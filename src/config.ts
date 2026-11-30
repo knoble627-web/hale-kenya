@@ -24,8 +24,8 @@ export const money = (n: number) => `${BRAND.currency}${n.toLocaleString("en-US"
  * When you add your own picture, put it in public/img and add its name here.
  */
 export const LOCAL_IMAGES = [
-  "09-front.webp", "09-back.webp", "09-flat.webp", "wear-09.webp",
-  "10-front.webp", "10-back.webp", "10-flat.webp", "wear-10.webp",
+  "09-front.webp", "09-back.webp", "09-flat.webp",
+  "10-front.webp", "10-back.webp", "10-flat.webp",
   "model.webp",
 ];
 
@@ -69,14 +69,17 @@ export const PIECES: Piece[] = [
   { id: "08", name: "Bomber", colour: "Black", kind: "Outerwear", price: 6800, tint: "#dcdbd9", fabric: "Recycled nylon, padded", fit: "Classic, ribbed cuffs", made: "Portugal", sizes: SIZES,
     blurb: "A quiet bomber in a matte recycled nylon, lightly padded. Two-way zip and a hidden inside pocket." },
   // ── off the hero rail: the two outfits from the Kenyan model (lookbook and Try it on) ──
-  { id: "09", name: "Westlands Suit", colour: "Black", kind: "Tailoring", price: 32000, tint: "#dcdbd9", fabric: "Wool-blend suiting", fit: "Slim, single-button", made: "Kenya", sizes: SIZES, tryOn: true, offRail: true,
+  { id: "09", name: "Westlands Suit", colour: "Black", kind: "Tailoring", price: 32000, tint: "#dcdbd9", fabric: "Wool-blend suiting", fit: "Slim, single-button", made: "Kenya", sizes: SIZES, offRail: true,
     blurb: "A sharp black two-piece for the boardroom and the evening after it. Worn here with a gold paisley tie and pocket square." },
-  { id: "10", name: "Palm Camp Shirt", colour: "Cream", kind: "Shirting", price: 4200, tint: "#e8e2d2", fabric: "Linen-cotton, palm print", fit: "Relaxed, short sleeve", made: "Kenya", sizes: SIZES, tryOn: true, offRail: true,
+  { id: "10", name: "Palm Camp Shirt", colour: "Cream", kind: "Shirting", price: 4200, tint: "#e8e2d2", fabric: "Linen-cotton, palm print", fit: "Relaxed, short sleeve", made: "Kenya", sizes: SIZES, offRail: true,
     blurb: "A relaxed camp-collar shirt in a palm print, made for Diani weekends. Wear it open over a tee or buttoned with khaki shorts." },
 ];
 
 /** the pieces hanging on the hero rail and the closing rail */
 export const RAIL = PIECES.filter((p) => !p.offRail);
+
+// "Try it on" uses the original model for every piece on the rail (hosted pictures wear-<id>.webp and <id>-flat.webp)
+RAIL.forEach((p) => { p.tryOn = true; });
 
 export const HERO = {
   /** the headline under the rail: plain, then italic */
@@ -96,10 +99,10 @@ export const HERO = {
  */
 export const TRY_ON = {
   eyebrow: "Try it on",
-  title: ["One man,", "every look."],
-  body: "Scroll, and the next piece comes off the rail and onto him. Same model, same shoes; only the outfit changes.",
-  collar: 0.225,
-  chest: 0.43,
+  title: ["One man,", "eight pieces."],
+  body: "Scroll, and the next piece comes off the rail and onto him. Same trousers, same trainers; only the top layer changes.",
+  collar: 0.054,
+  chest: 0.23,
 };
 
 /** the street picture that builds itself from tiles */
